@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrenamiento Diseño de Software - Saber Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        .start-screen {
+            text-align: center;
+        }
+
+        .start-screen h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-box li:last-child {
+            border-bottom: none;
+        }
+
+        .info-box li strong {
+            color: #667eea;
+            display: inline-block;
+            width: 200px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .question-number {
+            font-size: 1.2em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .question-meta {
+            display: flex;
+            gap: 15px;
+        }
+
+        .badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        .badge-bajo {
+            background: #4caf50;
+            color: white;
+        }
+
+        .badge-medio {
+            background: #ff9800;
+            color: white;
+        }
+
+        .badge-alto {
+            background: #f44336;
+            color: white;
+        }
+
+        .context-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .context-box h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            padding: 18px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            background: #e3f2fd;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #e3f2fd;
+            border-color: #667eea;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1em;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .results-container {
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 30px auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 3em;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .score-excellent {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+        }
+
+        .score-good {
+            background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+        }
+
+        .score-average {
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+        }
+
+        .score-poor {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+        }
+
+        .score-label {
+            font-size: 0.3em;
+            margin-top: 10px;
+        }
+
+        .results-summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .results-summary h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .question-review {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ccc;
+        }
+
+        .question-review.correct {
+            border-left-color: #4caf50;
+            background: #f1f8f4;
+        }
+
+        .question-review.incorrect {
+            border-left-color: #f44336;
+            background: #fef5f5;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .review-icon {
+            font-size: 1.5em;
+        }
+
+        .feedback-box {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .feedback-box.correct {
+            border-left: 4px solid #4caf50;
+        }
+
+        .feedback-box.incorrect {
+            border-left: 4px solid #f44336;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .timer {
+            font-size: 1.2em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .competency-badge {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .question-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎓 Entrenamiento Saber Pro</h1>
+            <p>Diseño de Software - Preparación ICFES</p>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="startScreen" class="card start-screen">
+            <h2>¡Bienvenido al Sistema de Entrenamiento!</h2>
+            <div class="info-box">
+                <ul>
+                    <li><strong>Total de preguntas:</strong> 10 preguntas aleatorias</li>
+                    <li><strong>Tiempo estimado:</strong> 25-30 minutos</li>
+                    <li><strong>Puntuación:</strong> 10 puntos por pregunta (100 puntos total)</li>
+                    <li><strong>Retroalimentación:</strong> Detallada al final del test</li>
+                    <li><strong>Banco de preguntas:</strong> 30 preguntas basadas en ICFES</li>
+                </ul>
+            </div>
+            <p style="margin: 20px 0; color: #666;">
+                Las preguntas están basadas en las competencias oficiales del examen Saber Pro
+                según la Guía del ICFES 2022-2.
+            </p>
+            <button class="btn" onclick="startTest()">Comenzar Test 🚀</button>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loadingScreen" class="card loading hidden">
+            <div class="spinner"></div>
+            <p style="margin-top: 20px; color: #666;">Cargando preguntas...</p>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="card hidden">
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+
+            <div class="question-header">
+                <div class="question-number">
+                    <span id="currentQuestion">1</span> / <span id="totalQuestions">10</span>
+                </div>
+                <div class="question-meta">
+                    <span id="difficultyBadge" class="badge badge-medio">Medio</span>
+                    <span class="timer" id="timer">⏱️ 00:00</span>
+                </div>
+            </div>
+
+            <div id="contextBox" class="context-box">
+                <h4>📋 Contexto</h4>
+                <p id="contextText"></p>
+            </div>
+
+            <div class="competency-badge" id="competencyBadge"></div>
+
+            <div class="question-text" id="questionText"></div>
+
+            <div class="options" id="optionsContainer"></div>
+
+            <div class="navigation">
+                <button class="btn" onclick="previousQuestion()" id="prevBtn" disabled>⬅️ Anterior</button>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn">Siguiente ➡️</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="card hidden">
+            <div class="results-container">
+                <h2>📊 Resultados del Test</h2>
+                
+                <div id="scoreCircle" class="score-circle score-excellent">
+                    <div>
+                        <span id="scorePercentage">0</span>%
+                        <div class="score-label" id="scoreLabel">Excelente</div>
+                    </div>
+                </div>
+
+                <div class="results-summary">
+                    <h3>📈 Resumen de Rendimiento</h3>
+                    <div class="stat-row">
+                        <span>Respuestas Correctas:</span>
+                        <strong id="correctCount" style="color: #4caf50;">0</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Respuestas Incorrectas:</span>
+                        <strong id="incorrectCount" style="color: #f44336;">0</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Puntuación Total:</span>
+                        <strong id="totalScore" style="color: #667eea;">0 / 100</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Tiempo Total:</span>
+                        <strong id="totalTime">00:00</strong>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 20px;">🔍 Revisión Detallada</h3>
+                <div id="reviewContainer"></div>
+
+                <div style="margin-top: 30px;">
+                    <button class="btn" onclick="restartTest()">🔄 Nuevo Test</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let bankData = null;
+        let currentTest = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let startTime = null;
+        let timerInterval = null;
+
+        // Cargar el banco de preguntas
+        async function loadQuestionBank() {
+            try {
+                const response = await fetch('Banco_Preguntas_Diseno_Software_ICFES.json');
+                if (!response.ok) {
+                    throw new Error('No se pudo cargar el banco de preguntas');
+                }
+                bankData = await response.json();
+                return true;
+            } catch (error) {
+                alert('Error al cargar el banco de preguntas. Asegúrate de que el archivo JSON esté en el mismo directorio.');
+                console.error(error);
+                return false;
+            }
+        }
+
+        // Mezclar array (algoritmo Fisher-Yates)
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Seleccionar 10 preguntas aleatorias
+        function selectRandomQuestions() {
+            const allQuestions = bankData.preguntas;
+            const shuffled = shuffleArray(allQuestions);
+            return shuffled.slice(0, 10);
+        }
+
+        // Iniciar el test
+        async function startTest() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('loadingScreen').classList.remove('hidden');
+
+            const loaded = await loadQuestionBank();
+            
+            if (loaded) {
+                setTimeout(() => {
+                    currentTest = selectRandomQuestions();
+                    userAnswers = new Array(10).fill(null);
+                    currentQuestionIndex = 0;
+                    startTime = Date.now();
+
+                    document.getElementById('loadingScreen').classList.add('hidden');
+                    document.getElementById('quizScreen').classList.remove('hidden');
+
+                    startTimer();
+                    displayQuestion();
+                }, 500);
+            } else {
+                document.getElementById('loadingScreen').classList.add('hidden');
+                document.getElementById('startScreen').classList.remove('hidden');
+            }
+        }
+
+        // Iniciar cronómetro
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                const minutes = Math.floor(elapsed / 60000);
+                const seconds = Math.floor((elapsed % 60000) / 1000);
+                document.getElementById('timer').textContent = 
+                    `⏱️ ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Detener cronómetro
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+        }
+
+        // Mostrar pregunta actual
+        function displayQuestion() {
+            const question = currentTest[currentQuestionIndex];
+            const totalQuestions = currentTest.length;
+
+            // Actualizar progreso
+            const progress = ((currentQuestionIndex + 1) / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            // Actualizar número de pregunta
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('totalQuestions').textContent = totalQuestions;
+
+            // Actualizar dificultad
+            const difficultyBadge = document.getElementById('difficultyBadge');
+            difficultyBadge.textContent = question.nivel_dificultad.charAt(0).toUpperCase() + 
+                                          question.nivel_dificultad.slice(1);
+            difficultyBadge.className = 'badge badge-' + question.nivel_dificultad;
+
+            // Mostrar competencia
+            document.getElementById('competencyBadge').textContent = 
+                question.afirmacion.substring(0, 60) + '...';
+
+            // Mostrar contexto
+            document.getElementById('contextText').textContent = question.contexto;
+
+            // Mostrar pregunta
+            document.getElementById('questionText').textContent = question.pregunta;
+
+            // Mostrar opciones
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            question.opciones.forEach((opcion, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                if (userAnswers[currentQuestionIndex] === index) {
+                    optionDiv.classList.add('selected');
+                }
+
+                const letter = String.fromCharCode(65 + index); // A, B, C, D
+                const radioId = `option${index}`;
+
+                optionDiv.innerHTML = `
+                    <input type="radio" 
+                           name="answer" 
+                           id="${radioId}" 
+                           value="${index}"
+                           ${userAnswers[currentQuestionIndex] === index ? 'checked' : ''}>
+                    <label for="${radioId}">${letter}) ${opcion.substring(3)}</label>
+                `;
+
+                optionDiv.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            // Actualizar botones de navegación
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+            document.getElementById('nextBtn').textContent = 
+                currentQuestionIndex === totalQuestions - 1 ? 'Finalizar ✅' : 'Siguiente ➡️';
+        }
+
+        // Seleccionar opción
+        function selectOption(index) {
+            userAnswers[currentQuestionIndex] = index;
+            
+            // Actualizar visualización
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                opt.classList.toggle('selected', i === index);
+                const radio = opt.querySelector('input[type="radio"]');
+                radio.checked = i === index;
+            });
+        }
+
+        // Pregunta anterior
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion();
+            }
+        }
+
+        // Siguiente pregunta o finalizar
+        function nextQuestion() {
+            if (currentQuestionIndex < currentTest.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion();
+            } else {
+                finishTest();
+            }
+        }
+
+        // Finalizar test
+        function finishTest() {
+            stopTimer();
+            
+            // Calcular resultados
+            let correctCount = 0;
+            currentTest.forEach((question, index) => {
+                const userAnswer = userAnswers[index];
+                if (userAnswer !== null) {
+                    const userLetter = String.fromCharCode(65 + userAnswer);
+                    if (userLetter === question.respuesta_correcta) {
+                        correctCount++;
+                    }
+                }
+            });
+
+            const incorrectCount = currentTest.length - correctCount;
+            const scorePercentage = (correctCount / currentTest.length) * 100;
+            const totalScore = correctCount * 10;
+
+            // Calcular tiempo total
+            const totalTime = Date.now() - startTime;
+            const minutes = Math.floor(totalTime / 60000);
+            const seconds = Math.floor((totalTime % 60000) / 1000);
+            const timeString = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+            // Mostrar resultados
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            // Actualizar puntuación
+            document.getElementById('scorePercentage').textContent = Math.round(scorePercentage);
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('incorrectCount').textContent = incorrectCount;
+            document.getElementById('totalScore').textContent = `${totalScore} / 100`;
+            document.getElementById('totalTime').textContent = timeString;
+
+            // Determinar clasificación
+            const scoreCircle = document.getElementById('scoreCircle');
+            const scoreLabel = document.getElementById('scoreLabel');
+            
+            scoreCircle.className = 'score-circle';
+            if (scorePercentage >= 90) {
+                scoreCircle.classList.add('score-excellent');
+                scoreLabel.textContent = 'Excelente';
+            } else if (scorePercentage >= 70) {
+                scoreCircle.classList.add('score-good');
+                scoreLabel.textContent = 'Bueno';
+            } else if (scorePercentage >= 50) {
+                scoreCircle.classList.add('score-average');
+                scoreLabel.textContent = 'Regular';
+            } else {
+                scoreCircle.classList.add('score-poor');
+                scoreLabel.textContent = 'Necesita mejorar';
+            }
+
+            // Mostrar revisión detallada
+            displayReview();
+        }
+
+        // Mostrar revisión detallada
+        function displayReview() {
+            const reviewContainer = document.getElementById('reviewContainer');
+            reviewContainer.innerHTML = '';
+
+            currentTest.forEach((question, index) => {
+                const userAnswer = userAnswers[index];
+                const userLetter = userAnswer !== null ? String.fromCharCode(65 + userAnswer) : null;
+                const isCorrect = userLetter === question.respuesta_correcta;
+
+                const reviewDiv = document.createElement('div');
+                reviewDiv.className = `question-review ${isCorrect ? 'correct' : 'incorrect'}`;
+
+                const icon = isCorrect ? '✅' : '❌';
+                const userAnswerText = userAnswer !== null ? question.opciones[userAnswer] : 'No respondida';
+                const correctAnswerIndex = question.respuesta_correcta.charCodeAt(0) - 65;
+                const correctAnswerText = question.opciones[correctAnswerIndex];
+
+                reviewDiv.innerHTML = `
+                    <div class="review-header">
+                        <strong>Pregunta ${index + 1}</strong>
+                        <span class="review-icon">${icon}</span>
+                    </div>
+                    <p style="margin: 10px 0;"><strong>${question.pregunta}</strong></p>
+                    <p style="margin: 10px 0; color: #666;">
+                        <strong>Tu respuesta:</strong> ${userAnswerText}
+                    </p>
+                    ${!isCorrect ? `
+                        <p style="margin: 10px 0; color: #4caf50;">
+                            <strong>Respuesta correcta:</strong> ${correctAnswerText}
+                        </p>
+                    ` : ''}
+                    <div class="feedback-box ${isCorrect ? 'correct' : 'incorrect'}">
+                        <strong>${isCorrect ? '✅ Explicación:' : '❌ ¿Por qué es incorrecto?'}</strong>
+                        <p style="margin-top: 10px;">
+                            ${isCorrect ? question.retroalimentacion.correcta : question.retroalimentacion.incorrecta}
+                        </p>
+                    </div>
+                    <div style="margin-top: 10px; font-size: 0.9em; color: #666;">
+                        <strong>Competencia:</strong> ${question.evidencia}
+                    </div>
+                `;
+
+                reviewContainer.appendChild(reviewDiv);
+            });
+        }
+
+        // Reiniciar test
+        function restartTest() {
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+            currentTest = [];
+            userAnswers = [];
+            currentQuestionIndex = 0;
+        }
+    </script>
+</body>
+</html>

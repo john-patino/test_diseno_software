@@ -1,0 +1,633 @@
+{
+  "titulo": "Banco de Preguntas - Diseño de Software Saber Pro",
+  "descripcion": "Preguntas de entrenamiento basadas en las competencias y evidencias evaluadas por el ICFES en el módulo de Diseño de Software",
+  "metadata": {
+    "fuente": "Guía de Orientación Diseño de Software ICFES 2022-2",
+    "total_preguntas": 30,
+    "competencias_evaluadas": [
+      "Identificar y formular problemas de diseño",
+      "Analizar alternativas de solución",
+      "Aplicar conocimientos para especificar productos tecnológicos"
+    ]
+  },
+  "preguntas": [
+    {
+      "id": 1,
+      "afirmacion": "1. Identifica y formula un problema de diseño",
+      "evidencia": "1.1 Comprende e interpreta información para identificar el problema",
+      "contexto": "Una empresa de comercio electrónico requiere un sistema que permita a los clientes realizar compras en línea. Los clientes deben poder registrarse, buscar productos, agregar items al carrito, realizar el pago y recibir confirmación por correo. El sistema debe integrarse con una pasarela de pagos externa y mantener un inventario actualizado.",
+      "pregunta": "¿Cuál es el problema PRINCIPAL que el sistema debe resolver?",
+      "opciones": [
+        "A) Crear una base de datos de productos con precios actualizados",
+        "B) Facilitar el proceso completo de compra en línea para clientes, desde la búsqueda hasta la confirmación del pedido",
+        "C) Integrar una pasarela de pagos externa en el sitio web",
+        "D) Enviar correos electrónicos de confirmación a los clientes"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: El problema principal es proporcionar una solución integral para el proceso de compra en línea. Las opciones A, C y D son componentes o requerimientos específicos del sistema, pero no representan el problema central que se debe resolver. Un buen ingeniero de software identifica el problema desde una perspectiva sistémica, no solo sus partes individuales.",
+        "incorrecta": "❌ INCORRECTO: Esta opción describe un requerimiento específico o un componente del sistema, pero NO el problema principal. El problema debe entenderse desde una perspectiva sistémica que englobe todo el proceso de negocio. Revisa el contexto completo y identifica qué necesidad fundamental debe satisfacer el sistema."
+      },
+      "nivel_dificultad": "medio",
+      "tiempo_estimado": "2 minutos"
+    },
+    {
+      "id": 2,
+      "afirmacion": "1. Identifica y formula un problema de diseño",
+      "evidencia": "1.2 Diferencia restricciones y requerimientos",
+      "contexto": "Se debe diseñar un sistema de gestión académica para una universidad. El sistema debe permitir la matrícula de estudiantes, consulta de notas y gestión de horarios. La universidad cuenta con un presupuesto limitado de $50,000 USD, debe implementarse en 6 meses, debe integrarse con el sistema contable existente (Oracle) y debe cumplir con la ley de protección de datos personales del país.",
+      "pregunta": "De las siguientes afirmaciones, ¿cuál representa una RESTRICCIÓN del proyecto?",
+      "opciones": [
+        "A) El sistema debe permitir la matrícula de estudiantes en línea",
+        "B) El presupuesto disponible es de $50,000 USD",
+        "C) El sistema debe permitir consultar notas académicas",
+        "D) El sistema debe gestionar horarios de clases"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Una RESTRICCIÓN es una limitante o condición que el proyecto debe cumplir obligatoriamente y que NO es negociable. El presupuesto de $50,000 USD es una restricción financiera que limita las opciones de diseño. Las opciones A, C y D son REQUERIMIENTOS FUNCIONALES (qué debe hacer el sistema), no restricciones.",
+        "incorrecta": "❌ INCORRECTO: Estás confundiendo REQUERIMIENTOS con RESTRICCIONES. Los requerimientos describen QUÉ debe hacer el sistema (funcionalidades). Las restricciones son LIMITANTES o condiciones obligatorias del proyecto (presupuesto, tiempo, tecnología existente, leyes). Revisa nuevamente el contexto e identifica qué elementos limitan o condicionan el diseño."
+      },
+      "nivel_dificultad": "medio",
+      "tiempo_estimado": "2 minutos"
+    },
+    {
+      "id": 3,
+      "afirmacion": "1. Identifica y formula un problema de diseño",
+      "evidencia": "1.3 Formula especificaciones técnicas",
+      "contexto": "Para un sistema de reservas de hotel en línea, se ha identificado que los usuarios deben poder buscar habitaciones disponibles por fecha, tipo y precio. El sistema debe mostrar resultados en menos de 3 segundos y soportar hasta 1000 búsquedas simultáneas.",
+      "pregunta": "¿Cuál de las siguientes es una especificación técnica CORRECTAMENTE formulada para este sistema?",
+      "opciones": [
+        "A) El sistema debe ser rápido y eficiente para los usuarios",
+        "B) El sistema debe procesar búsquedas de habitaciones con tiempo de respuesta ≤ 3 segundos y capacidad de 1000 peticiones concurrentes",
+        "C) El sistema debe tener una buena interfaz de usuario",
+        "D) El sistema debe usar tecnologías modernas"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Una especificación técnica debe ser PRECISA, MEDIBLE y NO AMBIGUA. La opción B especifica claramente: funcionalidad (procesar búsquedas), métrica de rendimiento (≤3 segundos) y capacidad (1000 peticiones concurrentes). Esto permite verificar objetivamente si el sistema cumple con el requerimiento. Las demás opciones son vagas y no medibles ('rápido', 'buena', 'moderna').",
+        "incorrecta": "❌ INCORRECTO: Las especificaciones técnicas deben ser MEDIBLES y VERIFICABLES, no ambiguas. Términos como 'rápido', 'buena', 'eficiente' o 'moderna' son subjetivos y no permiten validar si el sistema cumple. Debes incluir métricas concretas: tiempos de respuesta específicos, cantidades, porcentajes, etc."
+      },
+      "nivel_dificultad": "bajo",
+      "tiempo_estimado": "2 minutos"
+    },
+    {
+      "id": 4,
+      "afirmacion": "2. Analiza alternativas de solución",
+      "evidencia": "2.1 Reconoce alternativas viables",
+      "contexto": "Para almacenar los datos de un sistema de gestión de inventario con 50,000 productos y 200 transacciones diarias, se evalúan las siguientes opciones: A) Archivos de texto plano (.txt), B) Hojas de cálculo Excel, C) Base de datos relacional MySQL, D) Base de datos NoSQL MongoDB.",
+      "pregunta": "Considerando escalabilidad, integridad de datos y capacidad de consultas complejas, ¿cuáles alternativas son técnicamente VIABLES?",
+      "opciones": [
+        "A) Solo A y B",
+        "B) Solo C",
+        "C) Solo C y D",
+        "D) Todas son viables"
+      ],
+      "respuesta_correcta": "C",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Tanto MySQL (base de datos relacional) como MongoDB (NoSQL) son viables porque: 1) Escalan para manejar 50,000 productos, 2) Garantizan integridad de datos mediante transacciones, 3) Permiten consultas complejas, 4) Soportan concurrencia. Los archivos .txt y Excel NO son viables para este volumen porque carecen de mecanismos de integridad, concurrencia y consultas eficientes.",
+        "incorrecta": "❌ INCORRECTO: Una alternativa es VIABLE cuando cumple con los requerimientos técnicos del problema. Archivos .txt y Excel NO son viables para 50,000 productos con 200 transacciones diarias porque carecen de: control de concurrencia, integridad referencial, consultas eficientes y escalabilidad. Las bases de datos (relacionales o NoSQL) sí cumplen estos criterios."
+      },
+      "nivel_dificultad": "medio",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 5,
+      "afirmacion": "2. Analiza alternativas de solución",
+      "evidencia": "2.2 Compara alternativas según criterios",
+      "contexto": "Para una aplicación móvil de delivery de comida se consideran dos arquitecturas: A) Arquitectura Monolítica (una sola aplicación contiene toda la lógica) y B) Arquitectura de Microservicios (servicios independientes: usuarios, restaurantes, pedidos, pagos). Criterios: facilidad de desarrollo inicial, escalabilidad futura, y costos de infraestructura.",
+      "pregunta": "¿Qué comparación es CORRECTA según los criterios establecidos?",
+      "opciones": [
+        "A) Monolítica: desarrollo fácil, alta escalabilidad, bajos costos. Microservicios: desarrollo complejo, baja escalabilidad, altos costos",
+        "B) Monolítica: desarrollo fácil, baja escalabilidad, bajos costos. Microservicios: desarrollo complejo, alta escalabilidad, altos costos",
+        "C) Ambas tienen el mismo nivel en todos los criterios",
+        "D) Monolítica: desarrollo complejo, alta escalabilidad, altos costos. Microservicios: desarrollo fácil, baja escalabilidad, bajos costos"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Esta comparación refleja correctamente las ventajas y desventajas de cada arquitectura: MONOLÍTICA tiene desarrollo inicial más simple (un solo código base) pero escalabilidad limitada (debe escalar completa) y costos bajos inicialmente. MICROSERVICIOS tienen desarrollo más complejo (coordinar múltiples servicios) pero alta escalabilidad (cada servicio escala independientemente) y costos de infraestructura mayores (múltiples contenedores/servidores).",
+        "incorrecta": "❌ INCORRECTO: No estás evaluando correctamente las características de cada arquitectura. MONOLÍTICA es más simple de desarrollar inicialmente pero difícil de escalar (toda la app debe escalarse junta). MICROSERVICIOS son más complejos de desarrollar pero escalan mejor (cada servicio escala independientemente). Revisa los conceptos de arquitecturas de software."
+      },
+      "nivel_dificultad": "alto",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 6,
+      "afirmacion": "2. Analiza alternativas de solución",
+      "evidencia": "2.3 Selecciona la alternativa más adecuada",
+      "contexto": "Una startup con presupuesto limitado ($10,000) y equipo de 2 desarrolladores necesita lanzar un MVP (Producto Mínimo Viable) en 2 meses. Deben decidir entre: A) Arquitectura de microservicios con Kubernetes, B) Arquitectura monolítica con framework establecido (Django/Laravel), C) Arquitectura serverless en AWS Lambda.",
+      "pregunta": "Considerando presupuesto, tiempo y tamaño del equipo, ¿qué alternativa es MÁS ADECUADA?",
+      "opciones": [
+        "A) Microservicios con Kubernetes (escalabilidad máxima)",
+        "B) Monolítica con framework establecido (balance entre simplicidad y funcionalidad)",
+        "C) Serverless en AWS Lambda (sin gestión de servidores)",
+        "D) Combinar las tres opciones para máxima flexibilidad"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: La arquitectura monolítica con framework establecido es la MÁS ADECUADA porque: 1) Desarrollo rápido (2 meses es poco tiempo), 2) Menor complejidad para equipo pequeño (2 desarrolladores), 3) Costos bajos (hosting simple), 4) Frameworks como Django/Laravel aceleran el desarrollo. Microservicios con Kubernetes es sobrecarga técnica para un MVP. Serverless tiene curva de aprendizaje y costos impredecibles.",
+        "incorrecta": "❌ INCORRECTO: Debes balancear TODOS los criterios, no solo uno. Para un MVP con restricciones de tiempo (2 meses), presupuesto ($10k) y equipo pequeño (2 devs), la solución debe ser SIMPLE y RÁPIDA de implementar. Microservicios y Kubernetes son excesivos para un MVP. Serverless puede tener curva de aprendizaje y costos impredecibles. La opción monolítica balancea todos los factores."
+      },
+      "nivel_dificultad": "alto",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 7,
+      "afirmacion": "3. Aplica conocimientos para especificar productos",
+      "evidencia": "3.1 Realiza cálculos y procedimientos",
+      "contexto": "Un sistema web debe almacenar fotografías de usuarios. Cada foto pesa en promedio 2 MB. Se esperan 50,000 usuarios activos, cada uno sube 10 fotos en promedio. El sistema debe mantener las fotos por 5 años.",
+      "pregunta": "¿Cuánta capacidad de almacenamiento se requiere especificar como mínimo?",
+      "opciones": [
+        "A) 100 GB",
+        "B) 500 GB",
+        "C) 1,000 GB (1 TB)",
+        "D) 10,000 GB (10 TB)"
+      ],
+      "respuesta_correcta": "C",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Cálculo: 50,000 usuarios × 10 fotos × 2 MB = 1,000,000 MB = 1,000 GB = 1 TB. Este tipo de cálculo es fundamental para especificar requerimientos de infraestructura. En la práctica, se debe agregar un margen de seguridad (20-30% adicional) para crecimiento futuro y redundancia, pero la pregunta solicita el mínimo teórico.",
+        "incorrecta": "❌ INCORRECTO: Debes calcular: (número de usuarios) × (fotos por usuario) × (tamaño por foto). El cálculo correcto es: 50,000 × 10 × 2 MB = 1,000,000 MB = 1,000 GB = 1 TB. Revisa las conversiones: 1 GB = 1,024 MB, 1 TB = 1,024 GB. Estos cálculos son esenciales para especificar infraestructura."
+      },
+      "nivel_dificultad": "bajo",
+      "tiempo_estimado": "2 minutos"
+    },
+    {
+      "id": 8,
+      "afirmacion": "3. Aplica conocimientos para especificar productos",
+      "evidencia": "3.2 Plantea especificaciones para el proceso de desarrollo",
+      "contexto": "Un equipo de desarrollo implementará un sistema de gestión hospitalaria crítico que maneja historias clínicas de pacientes. Cualquier fallo puede poner en riesgo vidas humanas.",
+      "pregunta": "¿Qué especificación de proceso de desarrollo es MÁS APROPIADA?",
+      "opciones": [
+        "A) Desarrollo ágil con sprints de 1 semana, sin documentación formal, despliegues diarios a producción",
+        "B) Desarrollo incremental con fases de análisis, diseño, implementación, pruebas exhaustivas (unitarias, integración, sistema, aceptación) y documentación completa antes de cada despliegue",
+        "C) Desarrollo en cascada tradicional sin iteraciones ni retroalimentación",
+        "D) Codificación directa sin fase de diseño para lanzar rápidamente"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Para sistemas críticos (salud, financieros, seguridad) se requiere: 1) Proceso RIGUROSO con fases bien definidas, 2) PRUEBAS EXHAUSTIVAS en múltiples niveles, 3) DOCUMENTACIÓN completa (trazabilidad y auditoría), 4) Iteraciones controladas. El desarrollo incremental con estas características balancea calidad y flexibilidad. Los despliegues diarios sin pruebas exhaustivas (opción A) son peligrosos en sistemas críticos.",
+        "incorrecta": "❌ INCORRECTO: En sistemas CRÍTICOS (salud, vidas humanas) NO se puede priorizar rapidez sobre calidad. Se requiere: fases de análisis y diseño rigurosas, pruebas exhaustivas (unitarias, integración, sistema, aceptación), documentación completa y despliegues controlados. Ágil sin controles adecuados o codificación directa son inapropiados para sistemas donde los errores pueden ser fatales."
+      },
+      "nivel_dificultad": "medio",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 9,
+      "afirmacion": "3. Aplica conocimientos para especificar productos",
+      "evidencia": "3.3 Revisa, verifica y valida soluciones",
+      "contexto": "Se ha desarrollado un módulo de autenticación con los siguientes requerimientos: R1) Permitir login con usuario/contraseña, R2) Bloquear cuenta tras 3 intentos fallidos, R3) Tiempo de respuesta < 2 segundos. Las pruebas muestran: login funciona correctamente, se bloquea tras 4 intentos fallidos, tiempo de respuesta promedio de 1.5 segundos.",
+      "pregunta": "¿Cuál es la evaluación CORRECTA del módulo?",
+      "opciones": [
+        "A) El módulo cumple con todas las especificaciones y puede pasar a producción",
+        "B) El módulo NO cumple con R2 (debe bloquear tras 3 intentos, no 4) y requiere corrección antes de producción",
+        "C) El módulo es aceptable porque el tiempo de respuesta es bueno",
+        "D) El módulo debe rechazarse completamente y rediseñarse desde cero"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: VERIFICAR significa comprobar que el sistema cumple con TODAS las especificaciones técnicas. Aunque R1 y R3 se cumplen, R2 NO se cumple (bloquea en 4 intentos en lugar de 3). Este es un error de seguridad que debe corregirse antes de producción. Un ingeniero debe ser riguroso: cumplir '2 de 3 requerimientos' NO es suficiente si el incumplimiento compromete seguridad.",
+        "incorrecta": "❌ INCORRECTO: VERIFICAR es comprobar que el sistema cumple EXACTAMENTE con las especificaciones. No se trata de 'estar cerca' o 'ser aceptable'. El requerimiento R2 dice 'bloquear tras 3 intentos', el sistema bloquea tras 4: esto es un INCUMPLIMIENTO, especialmente grave en seguridad. Un sistema debe cumplir TODAS las especificaciones críticas antes de producción."
+      },
+      "nivel_dificultad": "medio",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 10,
+      "afirmacion": "1. Identifica y formula un problema de diseño",
+      "evidencia": "1.1 Comprende e interpreta información técnica",
+      "contexto": "Una biblioteca universitaria requiere digitalizar su sistema de préstamos. Actualmente usan fichas de papel donde registran: estudiante, libro, fecha de préstamo y devolución. Los estudiantes se quejan de largas filas, pérdida de fichas y multas incorrectas. Los bibliotecarios reportan dificultad para generar estadísticas de préstamos y controlar libros atrasados.",
+      "pregunta": "¿Cuál es la CAUSA RAÍZ del problema que debe atacar el sistema?",
+      "opciones": [
+        "A) Los estudiantes no devuelven los libros a tiempo",
+        "B) Las fichas de papel son fáciles de perder",
+        "C) La falta de un sistema automatizado centralizado que gestione todo el proceso de préstamos",
+        "D) Los bibliotecarios no saben generar estadísticas manualmente"
+      ],
+      "respuesta_correcta": "C",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: La CAUSA RAÍZ es la falta de automatización. Todos los síntomas (filas largas, pérdida de fichas, multas incorrectas, falta de estadísticas) son CONSECUENCIAS de un proceso manual ineficiente. Un buen diseñador identifica la causa fundamental, no los síntomas. La solución (sistema automatizado) debe atacar la raíz para resolver todos los problemas derivados.",
+        "incorrecta": "❌ INCORRECTO: Estás identificando un SÍNTOMA o CONSECUENCIA, no la CAUSA RAÍZ. Pregúntate: ¿por qué suceden las filas, pérdidas, errores? La respuesta es: porque el proceso es manual y no centralizado. La causa raíz es estructural (falta de automatización), no conductual. Un sistema bien diseñado debe atacar la causa fundamental para resolver múltiples problemas derivados."
+      },
+      "nivel_dificultad": "medio",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 11,
+      "afirmacion": "1. Identifica y formula un problema de diseño",
+      "evidencia": "1.2 Diferencia restricciones de requerimientos",
+      "contexto": "Una ONG necesita un sistema para gestionar donaciones. Requerimientos: R1) Registrar donantes y donaciones, R2) Generar recibos, R3) Reportes de donaciones. Restricciones: La ONG no tiene personal técnico, presupuesto máximo $5,000, debe implementarse en 3 meses, debe cumplir normas fiscales del país.",
+      "pregunta": "Si el equipo de desarrollo propone una solución que cuesta $7,000 pero cumple todos los requerimientos funcionales, ¿cuál es la decisión CORRECTA?",
+      "opciones": [
+        "A) Aceptar la solución porque cumple todos los requerimientos funcionales",
+        "B) Rechazar la solución porque viola la restricción de presupuesto ($5,000)",
+        "C) Aceptar la solución y buscar financiamiento adicional",
+        "D) Implementar solo parte de la solución con $5,000"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Las RESTRICCIONES son límites NO NEGOCIABLES del proyecto. Una solución que viola restricciones NO es viable, sin importar cuán buena sea técnicamente. El presupuesto de $5,000 es una restricción financiera que debe respetarse. El equipo debe rediseñar la solución para cumplir TANTO requerimientos COMO restricciones. Las restricciones limitan el espacio de soluciones posibles.",
+        "incorrecta": "❌ INCORRECTO: Las RESTRICCIONES son límites OBLIGATORIOS que no pueden violarse. Una solución que excede el presupuesto ($7,000 vs $5,000) NO es aceptable, sin importar sus cualidades técnicas. Es responsabilidad del diseñador crear soluciones que cumplan requerimientos DENTRO de las restricciones dadas. Si esto no es posible, se debe negociar cambios en requerimientos o restricciones ANTES de proponer la solución."
+      },
+      "nivel_dificultad": "medio",
+      "tiempo_estimado": "2 minutos"
+    },
+    {
+      "id": 12,
+      "afirmacion": "1. Identifica y formula un problema de diseño",
+      "evidencia": "1.3 Formula especificaciones técnicas medibles",
+      "contexto": "Para un sistema de streaming de video educativo, se requiere que los videos se reproduzcan de manera fluida para garantizar buena experiencia de aprendizaje.",
+      "pregunta": "¿Cuál especificación técnica está MEJOR formulada?",
+      "opciones": [
+        "A) Los videos deben reproducirse sin interrupciones molestas para el usuario",
+        "B) El sistema debe proporcionar streaming de alta calidad",
+        "C) La reproducción de video debe mantener buffering < 5 segundos en el inicio y 0 interrupciones durante la reproducción para conexiones ≥ 5 Mbps",
+        "D) El sistema debe tener un buen rendimiento de video"
+      ],
+      "respuesta_correcta": "C",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Esta especificación es MEDIBLE y VERIFICABLE porque define: 1) Métrica concreta (buffering inicial < 5 seg), 2) Condición de operación normal (0 interrupciones durante reproducción), 3) Contexto técnico (conexiones ≥ 5 Mbps). Esto permite probar objetivamente si el sistema cumple. Las otras opciones usan términos subjetivos ('molestas', 'alta calidad', 'buen rendimiento') que no se pueden medir.",
+        "incorrecta": "❌ INCORRECTO: Las especificaciones deben ser OBJETIVAS y MEDIBLES. Términos como 'sin interrupciones molestas', 'alta calidad' o 'buen rendimiento' son SUBJETIVOS (dependen de la percepción personal). Una especificación bien formulada incluye: valores numéricos específicos, unidades de medida, condiciones de contexto. Ejemplo: 'buffering < 5 segundos' es medible; 'buena calidad' no lo es."
+      },
+      "nivel_dificultad": "bajo",
+      "tiempo_estimado": "2 minutos"
+    },
+    {
+      "id": 13,
+      "afirmacion": "2. Analiza alternativas de solución",
+      "evidencia": "2.1 Reconoce alternativas viables técnicamente",
+      "contexto": "Para desarrollar una aplicación móvil de delivery, se evalúan frameworks: A) React Native (JavaScript, multiplataforma), B) Flutter (Dart, multiplataforma), C) Swift (iOS nativo), D) Kotlin (Android nativo). Requerimientos: la app debe estar disponible en iOS y Android en 4 meses, con equipo de 3 desarrolladores.",
+      "pregunta": "¿Qué alternativas son técnicamente VIABLES considerando los requerimientos?",
+      "opciones": [
+        "A) Solo A y B (frameworks multiplataforma)",
+        "B) Solo C y D (desarrollo nativo)",
+        "C) Todas son viables",
+        "D) Ninguna es viable"
+      ],
+      "respuesta_correcta": "A",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: React Native y Flutter son VIABLES porque son multiplataforma (un código para iOS y Android), lo que permite cumplir el plazo de 4 meses con 3 desarrolladores. Swift y Kotlin requieren desarrollo SEPARADO para cada plataforma, duplicando el trabajo y el tiempo, haciéndolos NO VIABLES para cumplir el plazo con el equipo disponible. La viabilidad técnica considera restricciones de tiempo y recursos.",
+        "incorrecta": "❌ INCORRECTO: Una alternativa es VIABLE si puede cumplir los requerimientos con las restricciones dadas. Desarrollar con Swift (iOS) y Kotlin (Android) requiere crear DOS aplicaciones separadas, duplicando el trabajo. Con 3 desarrolladores y 4 meses, esto NO es viable. Los frameworks multiplataforma (React Native, Flutter) permiten un código base para ambas plataformas, siendo más viables para estas restricciones."
+      },
+      "nivel_dificultad": "medio",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 14,
+      "afirmacion": "2. Analiza alternativas de solución",
+      "evidencia": "2.2 Compara alternativas con criterios múltiples",
+      "contexto": "Para almacenar datos de un sistema bancario se comparan: SQL (MySQL) vs NoSQL (MongoDB). Criterios: 1) Integridad transaccional (crucial), 2) Escalabilidad horizontal (importante), 3) Flexibilidad de esquema (deseable).",
+      "pregunta": "¿Qué análisis comparativo es CORRECTO considerando la prioridad de criterios?",
+      "opciones": [
+        "A) MySQL es superior en integridad transaccional (ACID garantizado), MongoDB es superior en escalabilidad y flexibilidad. Para sistema bancario, MySQL es más apropiado porque el criterio crucial es integridad",
+        "B) MongoDB es mejor opción porque es más moderna y escalable",
+        "C) Ambas son equivalentes y se puede elegir cualquiera",
+        "D) MySQL no puede escalar, por lo tanto MongoDB es la única opción"
+      ],
+      "respuesta_correcta": "A",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Este análisis considera la PRIORIDAD de criterios. MySQL ofrece transacciones ACID completas (crucial para bancos donde la consistencia de datos es crítica). MongoDB escala mejor horizontalmente y tiene esquema flexible, pero sus transacciones son menos robustas. En sistemas bancarios, la integridad transaccional es NO NEGOCIABLE, por lo que aunque MongoDB tenga ventajas en otros criterios, MySQL es más apropiado.",
+        "incorrecta": "❌ INCORRECTO: No todos los criterios tienen igual importancia. En sistemas CRÍTICOS (bancarios, médicos) ciertos criterios son NO NEGOCIABLES. La integridad transaccional (ACID) es CRUCIAL en bancos: las transferencias deben ser consistentes, atómicas y durables. Aunque MongoDB escale mejor, su modelo de consistencia eventual NO es apropiado cuando la integridad de datos es crítica. Debes priorizar criterios según el contexto."
+      },
+      "nivel_dificultad": "alto",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 15,
+      "afirmacion": "2. Analiza alternativas de solución",
+      "evidencia": "2.3 Selecciona alternativa balanceando múltiples factores",
+      "contexto": "Una empresa mediana necesita un sistema ERP. Opciones: A) SAP (robusto, costoso: $200k implementación + $50k/año, 12 meses implementación), B) Odoo (opensource, customizable, $30k implementación + $10k/año, 6 meses), C) Desarrollo a medida ($80k, 8 meses, pero sin soporte externo). La empresa tiene presupuesto de $100k, necesita el sistema en 6 meses, y tiene equipo técnico limitado.",
+      "pregunta": "¿Qué opción es MÁS ADECUADA considerando TODOS los factores?",
+      "opciones": [
+        "A) SAP, porque es la solución más robusta",
+        "B) Odoo, porque cumple presupuesto ($30k), plazo (6 meses), y ofrece soporte externo",
+        "C) Desarrollo a medida, porque se ajusta perfectamente a las necesidades",
+        "D) Ninguna, deben buscar otra alternativa"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Odoo es la MÁS ADECUADA porque balancea TODOS los factores: cumple restricción de presupuesto ($30k < $100k), cumple plazo (6 meses), y compensa la limitación de equipo técnico con soporte externo. SAP excede presupuesto y plazo. Desarrollo a medida está en presupuesto y plazo, pero sin soporte externo es riesgoso con equipo técnico limitado. La mejor decisión balancea todos los criterios, no solo uno.",
+        "incorrecta": "❌ INCORRECTO: Debes evaluar TODOS los factores simultáneamente, no solo uno. SAP es robusto pero excede presupuesto ($200k vs $100k disponibles) y plazo (12 vs 6 meses). Desarrollo a medida cumple presupuesto y plazo, pero sin soporte externo es riesgoso con equipo técnico limitado. La alternativa óptima balancea restricciones (presupuesto, tiempo), requerimientos (funcionalidad) y riesgos (soporte técnico)."
+      },
+      "nivel_dificultad": "alto",
+      "tiempo_estimado": "4 minutos"
+    },
+    {
+      "id": 16,
+      "afirmacion": "3. Aplica conocimientos para especificar productos",
+      "evidencia": "3.1 Realiza cálculos para dimensionar componentes",
+      "contexto": "Una plataforma de e-learning espera 10,000 estudiantes concurrentes viendo videos. Cada stream consume 5 Mbps. Se debe calcular el ancho de banda total requerido.",
+      "pregunta": "¿Cuál es el ancho de banda mínimo que debe especificarse?",
+      "opciones": [
+        "A) 5 Mbps",
+        "B) 50 Mbps",
+        "C) 500 Mbps",
+        "D) 50,000 Mbps (50 Gbps)"
+      ],
+      "respuesta_correcta": "D",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Cálculo: 10,000 estudiantes × 5 Mbps = 50,000 Mbps = 50 Gbps. Este cálculo es fundamental para dimensionar infraestructura de red. En la práctica, se debe agregar margen de seguridad (20-30%) y considerar tráfico bidireccional, pero la pregunta solicita el mínimo teórico. Conversión: 1 Gbps = 1,000 Mbps.",
+        "incorrecta": "❌ INCORRECTO: El cálculo es: (usuarios concurrentes) × (consumo por usuario). Correcto: 10,000 × 5 Mbps = 50,000 Mbps = 50 Gbps. Si tu respuesta fue diferente, revisa: ¿multiplicaste correctamente? ¿Hiciste las conversiones de unidades? (1 Gbps = 1,000 Mbps). Estos cálculos son críticos para dimensionar infraestructura de red y evitar cuellos de botella."
+      },
+      "nivel_dificultad": "bajo",
+      "tiempo_estimado": "2 minutos"
+    },
+    {
+      "id": 17,
+      "afirmacion": "3. Aplica conocimientos para especificar productos",
+      "evidencia": "3.2 Plantea especificaciones de proceso considerando contexto",
+      "contexto": "Una startup de tecnología financiera (fintech) está desarrollando una billetera digital. El sistema maneja transacciones monetarias y datos sensibles de usuarios (documentos de identidad, cuentas bancarias). Hay regulación estricta de protección de datos y lavado de dinero.",
+      "pregunta": "¿Qué especificaciones de proceso de desarrollo son OBLIGATORIAS?",
+      "opciones": [
+        "A) Solo pruebas unitarias básicas y despliegues rápidos",
+        "B) Revisiones de seguridad obligatorias, pruebas de penetración, auditorías de código, cumplimiento de normas (PCI-DSS, GDPR), documentación de trazabilidad completa",
+        "C) Desarrollo rápido sin controles formales para llegar al mercado antes",
+        "D) Pruebas manuales ocasionales"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Para sistemas FINANCIEROS con datos sensibles, el proceso debe incluir: 1) Revisiones de SEGURIDAD obligatorias (transacciones monetarias), 2) Pruebas de penetración (proteger contra ataques), 3) Auditorías de código (calidad y seguridad), 4) Cumplimiento de NORMAS (PCI-DSS para pagos, GDPR para datos), 5) Trazabilidad completa (auditorías regulatorias). Estos controles NO son opcionales en contextos regulados.",
+        "incorrecta": "❌ INCORRECTO: Los sistemas FINANCIEROS operan en contexto REGULADO con datos sensibles. No puedes priorizar velocidad sobre seguridad y cumplimiento legal. Las regulaciones (PCI-DSS para pagos, GDPR/leyes de protección de datos, normas anti-lavado) SON OBLIGATORIAS, no opcionales. Un fallo de seguridad puede causar: pérdidas económicas, sanciones legales millonarias, cierre de la empresa. El proceso debe incluir controles estrictos."
+      },
+      "nivel_dificultad": "medio",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 18,
+      "afirmacion": "3. Aplica conocimientos para especificar productos",
+      "evidencia": "3.3 Verifica cumplimiento de especificaciones",
+      "contexto": "Un sistema de reservas debe cumplir: E1) Permitir reservas 24/7, E2) Confirmar reserva en < 5 segundos, E3) Enviar email de confirmación, E4) Disponibilidad de 99.9% mensual. Las pruebas muestran: E1 cumplido, E2 toma 7 segundos, E3 cumplido, E4 logra 99.5% en pruebas.",
+      "pregunta": "¿Qué acción de verificación es CORRECTA?",
+      "opciones": [
+        "A) Aprobar el sistema porque cumple la mayoría de especificaciones (3 de 4)",
+        "B) Rechazar el sistema porque E2 y E4 no cumplen, requiere optimización de rendimiento y mejora de disponibilidad antes de producción",
+        "C) Aprobar porque 7 segundos es aceptable y 99.5% es casi 99.9%",
+        "D) Aprobar pero advertir al usuario que puede haber demoras"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: La VERIFICACIÓN es binaria: se cumple o no se cumple, no hay 'casi'. E2 especifica < 5 seg, el sistema da 7 seg: INCUMPLE (40% más lento). E4 especifica 99.9%, logra 99.5%: INCUMPLE (permite 4.32 horas caídas vs 43.2 minutos especificados al mes). Estos incumplimientos afectan experiencia del usuario y confiabilidad. El sistema requiere correcciones antes de producción. Cumplir '3 de 4' no es suficiente.",
+        "incorrecta": "❌ INCORRECTO: Las especificaciones son COMPROMISOS técnicos que deben cumplirse EXACTAMENTE. No existe 'casi cumple' o 'aceptablemente cerca'. 7 segundos NO es < 5 segundos (es 40% más lento). 99.5% NO es 99.9% (diferencia de ~4 horas de caída mensual). Estos incumplimientos impactan la experiencia del usuario y la confiabilidad del servicio. Un ingeniero responsable NO aprueba sistemas que no cumplen especificaciones críticas."
+      },
+      "nivel_dificultad": "medio",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 19,
+      "afirmacion": "1. Identifica y formula un problema de diseño",
+      "evidencia": "1.1 Comprende información con datos incompletos",
+      "contexto": "Un cliente solicita 'un sistema para gestionar mi negocio'. Tras entrevista inicial se identifica: es una tienda de ropa, 2 sucursales, 15 empleados, venden en efectivo y tarjeta. El cliente no sabe exactamente qué necesita pero menciona 'problemas con el inventario y las ventas'.",
+      "pregunta": "¿Cuál es el SIGUIENTE PASO más apropiado en el proceso de diseño?",
+      "opciones": [
+        "A) Empezar a codificar inmediatamente un sistema de inventarios genérico",
+        "B) Realizar análisis de requerimientos detallado: observar procesos actuales, identificar problemas específicos, definir funcionalidades necesarias",
+        "C) Rechazar el proyecto porque el cliente no sabe lo que quiere",
+        "D) Proponer un ERP comercial estándar sin más análisis"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Con información INCOMPLETA o INCIERTA, el paso es ANÁLISIS DE REQUERIMIENTOS: 1) Observar procesos actuales (¿cómo manejan inventario y ventas hoy?), 2) Identificar problemas específicos (¿qué falla?), 3) Definir funcionalidades necesarias (¿qué debe hacer el sistema?). Es normal que clientes no sepan exactamente qué necesitan; el ingeniero debe guiar este descubrimiento mediante técnicas: entrevistas, observación, casos de uso.",
+        "incorrecta": "❌ INCORRECTO: NUNCA codifiques sin entender completamente el problema. La información inicial es incompleta: '¿problemas con inventario y ventas' es vago. ¿Es desabastecimiento? ¿Robos? ¿Errores de conteo? ¿Reportes lentos? Cada problema requiere soluciones diferentes. El ingeniero debe realizar ANÁLISIS DE REQUERIMIENTOS profundo: observar, entrevistar, documentar. Codificar prematuramente o proponer soluciones estándar sin análisis causa fracaso de proyectos."
+      },
+      "nivel_dificultad": "medio",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 20,
+      "afirmacion": "1. Identifica y formula un problema de diseño",
+      "evidencia": "1.2 Identifica requerimientos funcionales y no funcionales",
+      "contexto": "Para un sistema de telemedicina: 'Los pacientes deben poder agendar citas en línea', 'El sistema debe estar disponible 24/7', 'Los médicos deben acceder a historias clínicas', 'El sistema debe cumplir con leyes de protección de datos médicos (HIPAA)', 'La interfaz debe ser fácil de usar para adultos mayores'.",
+      "pregunta": "¿Cuáles son requerimientos NO FUNCIONALES?",
+      "opciones": [
+        "A) Agendar citas y acceder a historias clínicas",
+        "B) Disponibilidad 24/7, cumplimiento HIPAA, usabilidad para adultos mayores",
+        "C) Solo cumplimiento de HIPAA",
+        "D) Todos son funcionales"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Requerimientos NO FUNCIONALES especifican CÓMO debe comportarse el sistema o RESTRICCIONES que debe cumplir: Disponibilidad 24/7 (rendimiento/disponibilidad), Cumplimiento HIPAA (seguridad/legal), Usabilidad para adultos mayores (usabilidad). Los requerimientos FUNCIONALES describen QUÉ hace el sistema: agendar citas, acceder historias clínicas. Esta distinción es fundamental para el diseño: afectan arquitectura, tecnologías, procesos.",
+        "incorrecta": "❌ INCORRECTO: Debes distinguir: Requerimientos FUNCIONALES = QUÉ hace el sistema (agendar, consultar, calcular, generar). Requerimientos NO FUNCIONALES = CÓMO se comporta (velocidad, disponibilidad, seguridad, usabilidad) o RESTRICCIONES (leyes, estándares). 'Agendar citas' es funcional (funcionalidad). 'Disponible 24/7' es no funcional (atributo de calidad). 'Cumplir HIPAA' es no funcional (restricción legal)."
+      },
+      "nivel_dificultad": "bajo",
+      "tiempo_estimado": "2 minutos"
+    },
+    {
+      "id": 21,
+      "afirmacion": "1. Identifica y formula un problema de diseño",
+      "evidencia": "1.3 Formula especificaciones con criterios de aceptación",
+      "contexto": "Para un buscador de productos en e-commerce, se requiere que 'las búsquedas sean rápidas y precisas'.",
+      "pregunta": "¿Cuál especificación incluye criterios de aceptación MEDIBLES?",
+      "opciones": [
+        "A) Las búsquedas deben ser muy rápidas y mostrar productos relevantes",
+        "B) El buscador debe retornar resultados en < 1 segundo para el 95% de las búsquedas, mostrando al menos 3 productos relevantes en los primeros 5 resultados (precisión ≥ 60%)",
+        "C) El sistema debe tener un buen motor de búsqueda",
+        "D) Los usuarios deben estar satisfechos con los resultados"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Esta especificación incluye CRITERIOS DE ACEPTACIÓN medibles: 1) Tiempo: < 1 seg para 95% búsquedas (métrica de rendimiento), 2) Precisión: ≥3 productos relevantes en top 5 (métrica de calidad), 3) Precisión ≥ 60% (métrica cuantitativa). Estos criterios permiten PROBAR objetivamente si el sistema cumple. Se pueden crear pruebas automatizadas para verificar cumplimiento.",
+        "incorrecta": "❌ INCORRECTO: Una especificación debe incluir CRITERIOS DE ACEPTACIÓN: condiciones objetivas y medibles que determinan si el requerimiento se cumple. 'Muy rápidas', 'productos relevantes', 'buen motor', 'usuarios satisfechos' son términos SUBJETIVOS. Una especificación correcta incluye: valores numéricos (< 1 segundo), porcentajes (95%, 60%), cantidades (≥3 productos), que permiten verificación objetiva."
+      },
+      "nivel_dificultad": "medio",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 22,
+      "afirmacion": "2. Analiza alternativas de solución",
+      "evidencia": "2.1 Descarta alternativas no viables por restricciones técnicas",
+      "contexto": "Para una app de realidad aumentada (AR) que superpone información 3D sobre el mundo real, se evalúan plataformas: A) Aplicación web (HTML5), B) App nativa iOS con ARKit, C) App nativa Android con ARCore, D) Progressive Web App (PWA).",
+      "pregunta": "¿Qué alternativas NO son técnicamente viables para AR avanzada?",
+      "opciones": [
+        "A) Solo A",
+        "B) A y D (aplicaciones web y PWA no tienen acceso completo a sensores AR)",
+        "C) B y C (apps nativas)",
+        "D) Todas son viables"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Las aplicaciones web (HTML5) y PWA NO son viables para AR avanzada porque: 1) No tienen acceso completo a sensores de cámara, giroscopio, acelerómetro con la precisión requerida, 2) No pueden acceder a frameworks AR nativos (ARKit, ARCore), 3) Rendimiento insuficiente para procesamiento 3D en tiempo real. Las apps nativas (iOS con ARKit, Android con ARCore) SÍ son viables porque tienen acceso completo a hardware y frameworks especializados.",
+        "incorrecta": "❌ INCORRECTO: La viabilidad técnica depende de las CAPACIDADES de la plataforma. Para AR avanzada se requiere: acceso completo a sensores (cámara, giroscopio, acelerómetro), frameworks especializados (ARKit, ARCore), alto rendimiento para renderizado 3D en tiempo real. Las tecnologías web (HTML5, PWA) NO tienen estas capacidades completas. Solo las apps NATIVAS (iOS/Android) son viables para AR avanzada."
+      },
+      "nivel_dificultad": "medio",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 23,
+      "afirmacion": "2. Analiza alternativas de solución",
+      "evidencia": "2.2 Compara alternativas con criterios ponderados",
+      "contexto": "Para hosting de una aplicación web, se comparan: AWS (Amazon), Azure (Microsoft), Google Cloud. Criterios ponderados: Costo (peso 40%), Rendimiento (peso 30%), Soporte técnico (peso 20%), Facilidad de uso (peso 10%). Evaluación: AWS (Costo: 7/10, Rendimiento: 9/10, Soporte: 8/10, Facilidad: 6/10), Azure (Costo: 6/10, Rendimiento: 8/10, Soporte: 9/10, Facilidad: 7/10).",
+      "pregunta": "¿Cuál alternativa tiene MAYOR puntaje ponderado?",
+      "opciones": [
+        "A) AWS con 7.7 puntos",
+        "B) Azure con 7.4 puntos",
+        "C) Ambas tienen igual puntaje",
+        "D) No se puede determinar"
+      ],
+      "respuesta_correcta": "A",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Cálculo de puntaje ponderado: AWS = (7×0.4) + (9×0.3) + (8×0.2) + (6×0.1) = 2.8 + 2.7 + 1.6 + 0.6 = 7.7. Azure = (6×0.4) + (8×0.3) + (9×0.2) + (7×0.1) = 2.4 + 2.4 + 1.8 + 0.7 = 7.3. AWS tiene mayor puntaje (7.7 vs 7.3) porque sobresale en criterios de mayor peso (Rendimiento 30%, Costo 40%). Este método permite decisiones objetivas cuando hay múltiples criterios con diferentes importancias.",
+        "incorrecta": "❌ INCORRECTO: Para comparar con criterios PONDERADOS debes calcular: (valor_criterio1 × peso1) + (valor_criterio2 × peso2) + ... Los pesos reflejan la importancia relativa de cada criterio. AWS: (7×0.4)+(9×0.3)+(8×0.2)+(6×0.1)=7.7. Azure: (6×0.4)+(8×0.3)+(9×0.2)+(7×0.1)=7.3. AWS gana porque sus fortalezas están en criterios de mayor peso (rendimiento, costo). No basta promediar sin ponderar."
+      },
+      "nivel_dificultad": "alto",
+      "tiempo_estimado": "4 minutos"
+    },
+    {
+      "id": 24,
+      "afirmacion": "2. Analiza alternativas de solución",
+      "evidencia": "2.3 Justifica selección considerando trade-offs",
+      "contexto": "Para un sistema de mensajería instantánea se debe elegir protocolo de comunicación: WebSockets (conexión persistente, tiempo real, alto consumo de recursos) vs HTTP Polling (solicitudes periódicas, latencia mayor, menor consumo de recursos). Contexto: app de chat empresarial con 50,000 usuarios, prioridad en tiempo real.",
+      "pregunta": "¿Qué decisión está MEJOR justificada?",
+      "opciones": [
+        "A) HTTP Polling porque consume menos recursos",
+        "B) WebSockets porque garantiza comunicación en tiempo real, aunque consuma más recursos, cumple la prioridad crítica del negocio (chat en tiempo real), y con 50,000 usuarios la inversión en infraestructura se justifica",
+        "C) Cualquiera funciona igual para chat",
+        "D) Combinar ambos para todos los usuarios"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Esta justificación considera el TRADE-OFF (intercambio): WebSockets consume más recursos (desventaja) pero garantiza tiempo real (ventaja crucial). La decisión se justifica porque: 1) Tiempo real es PRIORIDAD del negocio (chat empresarial), 2) Con 50,000 usuarios la inversión en infraestructura se justifica por valor del negocio, 3) HTTP Polling no cumple el requerimiento crítico de latencia baja. Una buena justificación reconoce ventajas Y desventajas, explicando por qué se acepta el trade-off.",
+        "incorrecta": "❌ INCORRECTO: Una decisión arquitectónica debe JUSTIFICAR el TRADE-OFF (intercambio) entre ventajas y desventajas. WebSockets consume más recursos (desventaja) pero ofrece tiempo real (ventaja). Para chat empresarial donde tiempo real es CRÍTICO, aceptar mayor consumo de recursos es justificado. HTTP Polling ahorra recursos pero NO cumple el requerimiento de tiempo real. Una justificación debe explicar: ¿por qué esta opción? ¿qué se gana? ¿qué se pierde? ¿por qué el trade-off es aceptable?"
+      },
+      "nivel_dificultad": "alto",
+      "tiempo_estimado": "4 minutos"
+    },
+    {
+      "id": 25,
+      "afirmacion": "3. Aplica conocimientos para especificar productos",
+      "evidencia": "3.1 Dimensiona bases de datos con cálculos",
+      "contexto": "Una red social almacena: 1 millón de usuarios, cada usuario publica 50 posts en promedio (texto: 500 bytes por post), y 20 fotos en promedio (2 MB por foto). Calcular almacenamiento total requerido.",
+      "pregunta": "¿Cuánto almacenamiento se requiere aproximadamente?",
+      "opciones": [
+        "A) 25 GB",
+        "B) 250 GB",
+        "C) 40 TB",
+        "D) 400 TB"
+      ],
+      "respuesta_correcta": "C",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Cálculo: Posts = 1M usuarios × 50 posts × 500 bytes = 25,000 MB ≈ 25 GB. Fotos = 1M usuarios × 20 fotos × 2 MB = 40,000,000 MB = 40,000 GB ≈ 40 TB. Total ≈ 40 TB (las fotos dominan). Conversiones: 1 GB = 1,024 MB, 1 TB = 1,024 GB. En diseño real se agrega 30-50% para índices, backups, crecimiento. Estos cálculos dimensionan infraestructura de almacenamiento.",
+        "incorrecta": "❌ INCORRECTO: Debes calcular separadamente texto y fotos: Posts = 1M × 50 × 500 bytes ≈ 25 GB. Fotos = 1M × 20 × 2 MB = 40M MB = 40,000 GB ≈ 40 TB. Las FOTOS dominan (40 TB vs 25 GB). Conversiones: 1 GB = 1,024 MB, 1 TB = 1,024 GB. Si calculaste mal, revisa: ¿multiplicaste correctamente? ¿sumaste texto + fotos? ¿convertiste unidades correctamente?"
+      },
+      "nivel_dificultad": "medio",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 26,
+      "afirmacion": "3. Aplica conocimientos para especificar productos",
+      "evidencia": "3.2 Especifica pruebas según criticidad del sistema",
+      "contexto": "Se desarrollan dos módulos: A) Módulo de generación de reportes estadísticos (no crítico, errores solo afectan análisis interno), B) Módulo de cálculo de nómina (crítico, errores causan problemas legales y financieros).",
+      "pregunta": "¿Qué estrategia de pruebas es APROPIADA?",
+      "opciones": [
+        "A) Ambos módulos con pruebas mínimas para ahorrar tiempo",
+        "B) Módulo A: pruebas básicas (unitarias, algunas de integración). Módulo B: pruebas exhaustivas (unitarias, integración, sistema, aceptación, casos límite, validación de cálculos con contabilidad)",
+        "C) Módulo A: pruebas exhaustivas. Módulo B: pruebas básicas",
+        "D) Ningún módulo necesita pruebas si los desarrolladores son experimentados"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: La estrategia de pruebas debe ser PROPORCIONAL a la CRITICIDAD. Módulo A (reportes): errores no son críticos → pruebas básicas suficientes. Módulo B (nómina): errores causan problemas LEGALES y FINANCIEROS → requiere pruebas EXHAUSTIVAS: unitarias (lógica), integración (interacción con otros módulos), sistema (flujo completo), aceptación (validación con usuarios/contabilidad), casos límite (horas extras, bonos, descuentos). Esta estrategia optimiza recursos de pruebas.",
+        "incorrecta": "❌ INCORRECTO: La estrategia de pruebas debe alinearse con el RIESGO e IMPACTO de fallos. Módulos CRÍTICOS (nómina, facturación, sistemas médicos, financieros) requieren pruebas EXHAUSTIVAS porque errores tienen consecuencias serias: legales, financieras, reputacionales. Módulos NO CRÍTICOS (reportes internos, estadísticas) pueden tener pruebas básicas. TODOS los sistemas necesitan pruebas; la diferencia está en la PROFUNDIDAD y COBERTURA según criticidad."
+      },
+      "nivel_dificultad": "medio",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 27,
+      "afirmacion": "3. Aplica conocimientos para especificar productos",
+      "evidencia": "3.3 Valida que la solución satisface necesidad del negocio",
+      "contexto": "Se desarrolló un sistema de gestión de inventario. Todas las especificaciones técnicas se cumplen: reportes generados correctamente, base de datos bien diseñada, interfaz funcional. Sin embargo, los usuarios del almacén reportan que el sistema es muy lento en sus tablets (toma 15 segundos cargar cada pantalla), dificultando el trabajo diario.",
+      "pregunta": "¿Qué representa esta situación?",
+      "opciones": [
+        "A) El sistema es exitoso porque cumple todas las especificaciones técnicas",
+        "B) El sistema requiere VALIDACIÓN adicional: aunque cumple especificaciones técnicas (VERIFICACIÓN), NO satisface la necesidad del negocio (operación ágil en tablets), revelando un requerimiento no funcional omitido",
+        "C) Los usuarios deben adaptarse al sistema",
+        "D) Es un problema de hardware (tablets), no del sistema"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Distingue VERIFICACIÓN vs VALIDACIÓN. VERIFICACIÓN = ¿construimos el producto correctamente? (cumplir especificaciones técnicas). VALIDACIÓN = ¿construimos el producto correcto? (satisfacer necesidad del negocio). Este caso muestra: verificación exitosa PERO validación fallida. El sistema funciona técnicamente pero NO resuelve el problema real (operación ágil). Faltó especificar: 'tiempo de carga < 3 seg en tablets'. La validación con usuarios reales revela estas brechas.",
+        "incorrecta": "❌ INCORRECTO: Cumplir especificaciones técnicas (VERIFICACIÓN) NO garantiza éxito. Debes VALIDAR que el sistema resuelve la NECESIDAD DEL NEGOCIO. En este caso, aunque el sistema funciona técnicamente, NO permite trabajo ágil (15 seg por pantalla es inaceptable). Esto revela un requerimiento NO FUNCIONAL omitido: rendimiento en tablets. Los usuarios NO deben adaptarse a sistemas ineficientes; el sistema debe diseñarse para SUS necesidades y contexto de uso."
+      },
+      "nivel_dificultad": "alto",
+      "tiempo_estimado": "3 minutos"
+    },
+    {
+      "id": 28,
+      "afirmacion": "Integración de competencias",
+      "evidencia": "Aplicación completa del proceso de diseño",
+      "contexto": "Una universidad necesita un sistema de evaluación de docentes. Estudiantes deben calificar anónimamente a sus profesores al final de cada semestre. Los resultados se usan para decisiones administrativas (promociones, capacitaciones). Restricciones: presupuesto $20,000, implementar en un semestre (4 meses), debe garantizar anonimato (legal), integrar con sistema académico existente (Oracle DB).",
+      "pregunta": "¿Qué enfoque de diseño es MÁS APROPIADO considerando TODO el contexto?",
+      "opciones": [
+        "A) Comprar sistema comercial de encuestas genérico ($5,000) sin análisis detallado",
+        "B) Analizar requerimientos detallados (anonimato, integraciones, reportes), evaluar alternativas (desarrollo custom vs adaptar open-source), seleccionar solución que cumpla restricciones técnicas/legales/presupuesto, especificar proceso con pruebas de anonimato y validación con usuarios",
+        "C) Desarrollo desde cero sin restricciones ($50,000, 8 meses)",
+        "D) Usar Google Forms gratis sin mayor análisis"
+      ],
+      "respuesta_correcta": "B",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Este enfoque aplica SISTEMÁTICAMENTE todo el proceso de diseño: 1) ANALIZA requerimientos (funcionales: calificar, anónimo, reportes + no funcionales: anonimato legal, integración Oracle), 2) EVALÚA alternativas viables (dentro de $20k y 4 meses), 3) SELECCIONA basado en cumplimiento de restricciones, 4) ESPECIFICA proceso riguroso (anonimato es crítico legalmente). Este enfoque sistemático minimiza riesgos y maximiza probabilidad de éxito.",
+        "incorrecta": "❌ INCORRECTO: El diseño de software es un PROCESO SISTEMÁTICO, no atajos. Opción A (sistema genérico sin análisis): puede no cumplir requerimientos específicos (anonimato legal, integración). Opción C (desarrollo sin restricciones): viola presupuesto y tiempo. Opción D (Google Forms): no garantiza anonimato legal ni integración. El enfoque correcto: analizar → evaluar alternativas → seleccionar → especificar → verificar/validar. No hay atajos en sistemas con implicaciones legales."
+      },
+      "nivel_dificultad": "alto",
+      "tiempo_estimado": "5 minutos"
+    },
+    {
+      "id": 29,
+      "afirmacion": "Integración de competencias",
+      "evidencia": "Toma de decisiones con información incompleta",
+      "contexto": "Una startup quiere crear una red social para artistas. Tienen idea general pero información incompleta: 'queremos algo como Instagram pero para arte'. No tienen especificaciones claras. Presupuesto $30,000, esperan lanzar en 3 meses para evento de arte importante.",
+      "pregunta": "¿Cuál es el enfoque MÁS PROFESIONAL para este proyecto?",
+      "opciones": [
+        "A) Rechazar el proyecto por información incompleta",
+        "B) Hacer una copia exacta de Instagram",
+        "C) Realizar descubrimiento de producto (design thinking): entrevistar artistas potenciales, definir MVP (funcionalidades esenciales), validar supuestos con prototipos, iterar según feedback, priorizar features según valor/esfuerzo, ajustar alcance a restricciones",
+        "D) Empezar a programar inmediatamente para cumplir plazo"
+      ],
+      "respuesta_correcta": "C",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Con información INCOMPLETA e INCIERTA, el enfoque profesional es DESCUBRIMIENTO iterativo: 1) Investigar usuarios (entrevistar artistas), 2) Definir MVP (Producto Mínimo Viable: solo features esenciales), 3) Validar con prototipos (antes de código completo), 4) Iterar según feedback, 5) Priorizar (valor/esfuerzo) para cumplir restricciones. Este enfoque REDUCE RIESGO de construir producto equivocado, común cuando requerimientos son inciertos. Es metodología probada (design thinking, lean startup).",
+        "incorrecta": "❌ INCORRECTO: Con información INCOMPLETA, programar inmediatamente es ALTO RIESGO: puedes construir el producto equivocado. Tampoco debes rechazar (oportunidad de negocio) ni copiar Instagram (no resuelve necesidades específicas de artistas). El enfoque profesional: DESCUBRIR requerimientos reales mediante investigación de usuarios, definir MVP (mínimo viable), validar supuestos temprano con prototipos. Esto es design thinking/lean startup: metodología estándar para productos con alta incertidumbre."
+      },
+      "nivel_dificultad": "alto",
+      "tiempo_estimado": "4 minutos"
+    },
+    {
+      "id": 30,
+      "afirmacion": "Integración de competencias",
+      "evidencia": "Evaluación de impacto de decisiones de diseño",
+      "contexto": "En un sistema de e-commerce, se debe decidir arquitectura de pagos. Opción A: procesar pagos directamente en servidores propios (control total, responsabilidad de seguridad PCI-DSS, costos de certificación $50k/año). Opción B: usar pasarela de pagos externa como Stripe (menos control, ellos manejan seguridad, comisión 2.9% + $0.30 por transacción, esperan 100,000 transacciones/año promedio $50).",
+      "pregunta": "¿Qué análisis es MÁS COMPLETO considerando impactos?",
+      "opciones": [
+        "A) Opción A es mejor porque da control total",
+        "B) Opción B es mejor porque es más fácil de implementar",
+        "C) Análisis: Opción A: costos $50k fijos + riesgo legal alto + complejidad técnica alta. Opción B: costos variables ~$175k/año (2.9% de 5M) + riesgo transferido + implementación rápida. Para startup, B es mejor: menor riesgo, no requiere expertise de seguridad de pagos, costos proporcionales a ingresos",
+        "D) Son equivalentes"
+      ],
+      "respuesta_correcta": "C",
+      "retroalimentacion": {
+        "correcta": "✅ CORRECTO: Este análisis considera MÚLTIPLES DIMENSIONES: 1) COSTOS: A tiene costo fijo alto ($50k), B tiene costo variable (~$175k con 100k transacciones); 2) RIESGO: A transfiere responsabilidad PCI-DSS (riesgo legal alto si hay brecha), B transfiere riesgo a Stripe; 3) COMPLEJIDAD: A requiere expertise seguridad, B es plug-and-play; 4) CONTEXTO: para startup, B mejor (no tiene expertise ni capital para A). Un análisis completo evalúa: técnico, financiero, legal, organizacional.",
+        "incorrecta": "❌ INCORRECTO: Las decisiones de diseño tienen IMPACTOS MÚLTIPLES: técnicos, financieros, legales, organizacionales. No basta evaluar 'control' o 'facilidad'. Debes analizar: Opción A ($50k fijos + expertise seguridad + riesgo legal PCI-DSS) vs Opción B (~$175k variables + riesgo transferido + implementación simple). Para STARTUP sin expertise de seguridad ni capital, B es mejor: riesgo menor, costos proporcionales a ingresos. El análisis debe ser HOLÍSTICO, no uni-dimensional."
+      },
+      "nivel_dificultad": "alto",
+      "tiempo_estimado": "5 minutos"
+    }
+  ],
+  "informacion_adicional": {
+    "recomendaciones_estudio": [
+      "Estudiar los productos tecnológicos del diseño de software: especificaciones de requerimientos, modelos de datos, interfaces gráficas, arquitecturas de software, diagramas UML, pseudocódigos",
+      "Practicar la diferenciación entre requerimientos funcionales y no funcionales",
+      "Comprender la diferencia entre restricciones y requerimientos",
+      "Aprender a formular especificaciones técnicas medibles y verificables",
+      "Estudiar metodologías de comparación de alternativas (matrices de decisión, ponderación de criterios)",
+      "Practicar cálculos de dimensionamiento de infraestructura",
+      "Entender la diferencia entre verificación (cumplir especificaciones) y validación (satisfacer necesidades del negocio)",
+      "Estudiar conceptos de atributos de calidad: escalabilidad, disponibilidad, rendimiento, seguridad, usabilidad"
+    ],
+    "referencias": [
+      "Guía de Orientación Diseño de Software ICFES 2022-2",
+      "Marco de Referencia Diseño de Software Saber Pro",
+      "Sommerville, I. (2011). Ingeniería de Software. 9na edición",
+      "Pressman, R. (2010). Ingeniería del Software. Un enfoque práctico. 7ma edición"
+    ]
+  }
+}
